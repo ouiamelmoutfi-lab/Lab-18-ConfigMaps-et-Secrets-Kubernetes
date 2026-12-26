@@ -21,8 +21,12 @@ kubectl rollout restart deployment spring-boot-demo
 
 > **Remarque :** Conformément aux bonnes pratiques de sécurité du Lab 18, aucun Secret réel n'est commité dans Git (`secret-db.yaml` est dans `.gitignore`). Les commandes `kubectl` nécessitent un cluster Kubernetes actif.
 
+**Figure 02 — Audit structurel complet des manifestes Kubernetes (PyYAML).**
+
+![Audit manifestes K8s](captures/02-audit-manifestes.png)
+
 ## Captures GitHub réelles
 
 **Page principale du dépôt GitHub.**
 
-![Dépôt GitHub](captures/02-github-repo.png)
+![Dépôt GitHub](captures/03-github-repo.png)
