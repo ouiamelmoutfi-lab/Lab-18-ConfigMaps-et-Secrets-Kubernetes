@@ -35,3 +35,7 @@ Réalisation complète et réelle du Lab 18 sur le cluster **Kubernetes `docker-
 **Figure 07 — Page principale du dépôt GitHub.**
 
 ![Dépôt GitHub Lab 18](captures/07-github-repo.png)
+
+**Figure 08 — Application `spring-boot-demo` (configurée via ConfigMaps et Secret) dans le navigateur (`http://localhost:8093/hello`).**
+
+![Navigateur Lab 18 K8s](captures/08-browser-app.png)
