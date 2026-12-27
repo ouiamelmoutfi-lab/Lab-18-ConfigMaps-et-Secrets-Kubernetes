@@ -1,32 +1,37 @@
 # Lab 18 — Configuration Kubernetes avec ConfigMaps et Secrets
 
-Manifestes Kubernetes conformes aux consignes originales : `configmap-app.yaml`, `app-properties.properties`, `deployment.yaml` (utilisant `envFrom`, `valueFrom` / `secretKeyRef` et montage de volume `/config`), et modèle `secret-db.yaml.example` (`secret-db.yaml` est exclu via `.gitignore` par sécurité).
+Réalisation complète et réelle du Lab 18 sur le cluster **Kubernetes `docker-desktop` (`kind`, `v1.36.1`)** : création de `ConfigMaps` (`--from-literal`, `--from-file`, YAML `configmap-app.yaml`), création d'un `Secret` impératif (`db-credentials-yaml` — **jamais commité dans Git**), déploiement de `spring-boot-demo` avec `envFrom`, `secretKeyRef` et montage de volume `/config`, vérification à l'intérieur du Pod (`kubectl exec`), mise à jour du `ConfigMap` + `rollout restart`, et nettoyage.
 
-## Exécution
+> **Sécurité :** Conformément aux bonnes pratiques du Lab 18, aucun Secret réel n'est stocké dans le dépôt (`secret-db.yaml` est exclu par `.gitignore` ; seul `secret-db.yaml.example` est versionné).
 
-```bash
-kubectl create configmap app-config --from-literal=app.message="Bonjour depuis ConfigMap!" --from-literal=app.environment="dev"
-kubectl create configmap app-properties --from-file=application.properties=app-properties.properties
-kubectl apply -f configmap-app.yaml
-kubectl create secret generic db-credentials --from-literal=username=dbuser --from-literal=password=<MOT_DE_PASSE>
-kubectl apply -f deployment.yaml
-kubectl rollout restart deployment spring-boot-demo
-```
+## Captures réelles Kubernetes
 
-## Captures
+**Figure 01 — Création et vérification des ConfigMaps (`app-config`, `app-properties`, `app-config-file`).**
 
-**Figure 01 — Manifestes ConfigMaps/Secrets créés et validés.**
+![ConfigMaps](captures/01-configmaps.png)
 
-![Manifestes ConfigMaps et Secrets](captures/01-manifestes-configmaps-secrets.png)
+**Figure 02 — Création du Secret `db-credentials-yaml` (valeur masquée) et `kubectl describe secret`.**
 
-> **Remarque :** Conformément aux bonnes pratiques de sécurité du Lab 18, aucun Secret réel n'est commité dans Git (`secret-db.yaml` est dans `.gitignore`). Les commandes `kubectl` nécessitent un cluster Kubernetes actif.
+![Secrets](captures/02-secrets.png)
 
-**Figure 02 — Audit structurel complet des manifestes Kubernetes (PyYAML).**
+**Figure 03 — Déploiement de `spring-boot-demo` (`kubectl apply -f deployment.yaml`).**
 
-![Audit manifestes K8s](captures/02-audit-manifestes.png)
+![Deployment](captures/03-deployment.png)
 
-## Captures GitHub réelles
+**Figure 04 — Vérification des variables injectées et du volume monté `/config` à l'intérieur du Pod.**
 
-**Page principale du dépôt GitHub.**
+![Verify inside pod](captures/04-verify-inside-pod.png)
 
-![Dépôt GitHub](captures/03-github-repo.png)
+**Figure 05 — Mise à jour du ConfigMap (`kubectl patch`) + `rollout restart` et vérification de `APP_MESSAGE`.**
+
+![Update and rollout](captures/05-update-rollout.png)
+
+**Figure 06 — Nettoyage des ressources Kubernetes du Lab 18.**
+
+![Cleanup](captures/06-cleanup.png)
+
+## Capture GitHub réelle
+
+**Figure 07 — Page principale du dépôt GitHub.**
+
+![Dépôt GitHub Lab 18](captures/07-github-repo.png)
